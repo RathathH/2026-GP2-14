@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <script>try{if(localStorage.getItem('diraThemeChoice')!=='light')document.documentElement.classList.add('dark-pre')}catch(e){}</script>
+  <style>html.dark-pre{background:#0d0d0c;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Admin Dashboard | DIR'A</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=70">
+  <style>html.admin-checking body{visibility:hidden}</style>
+  <script src="js/admin-guard.js"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <link rel="stylesheet" href="rtl.css?v=1">
+</head>
+
+<body class="fullPage">
+
+    <script>if(document.documentElement.classList.contains('dark-pre'))document.body.classList.add('dark-mode')</script>
+<main class="page">
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <nav class="nav">
+
+      <a
+        href="admin-dashboard.html"
+        class="logo logo-switch"
+      >
+
+        <img
+          src="images/black-logo.png"
+          class="logo-light"
+          alt="DIR'A Logo"
+        >
+
+        <img
+          src="images/white-logo.png"
+          class="logo-dark"
+          alt="DIR'A Logo"
+        >
+
+      </a>
+
+
+      <div class="links">
+
+        <a
+          class="active"
+          href="admin-dashboard.html"
+        >
+          Dashboard
+        </a>
+
+        <a href="admin-games.html">
+          Games
+        </a>
+
+        <a href="admin-users.html">
+          Users
+        </a> 
+
+
+        <a href="admin-complaints.html">Complaints</a>
+
+        <a
+          class="btn"
+          href="main-home.html"
+        >
+          Log Out
+        </a>
+
+        <button
+          onclick="toggleTheme()"
+          class="icon"
+          type="button"
+        >
+          🌙
+        </button>
+
+        <a class="icon profileIcon" href="profile.html" aria-label="My profile">👤</a>
+
+      </div>
+
+    </nav>
+
+
+    <!-- =========================================
+         DASHBOARD
+    ========================================== -->
+    <section class="section adminDash">
+
+      <div class="dsh-head">
+        <div>
+          <p class="dsh-eyebrow">DIR'A ADMINISTRATION</p>
+          <h1 id="adGreeting">Welcome back</h1>
+          <p class="mini">Here's what's happening on the platform today.</p>
+        </div>
+        <div class="dsh-date" id="adToday"></div>
+      </div>
+
+      <!-- KPI band -->
+      <div class="dsh-kpis">
+        <a class="dsh-kpi" href="admin-games.html">
+          <span class="dsh-kpi-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="0.6" fill="currentColor"/><circle cx="17.5" cy="13" r="0.6" fill="currentColor"/></svg></span>
+          <div>
+            <p class="dsh-kpi-label">Games</p>
+            <p class="dsh-kpi-value" id="kpiGames">–</p>
+            <p class="dsh-kpi-sub" id="kpiGamesSub">&nbsp;</p>
+          </div>
+        </a>
+        <a class="dsh-kpi" href="admin-users.html">
+          <span class="dsh-kpi-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div>
+            <p class="dsh-kpi-label">Users</p>
+            <p class="dsh-kpi-value" id="kpiUsers">–</p>
+            <p class="dsh-kpi-sub" id="kpiUsersSub">&nbsp;</p>
+          </div>
+        </a>
+        <a class="dsh-kpi" href="admin-users.html?role=employee&amp;status=pending" id="kpiEmployeesLink">
+          <span class="dsh-kpi-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
+          <div>
+            <p class="dsh-kpi-label">Gov. Employees</p>
+            <p class="dsh-kpi-value" id="kpiEmployees">–</p>
+            <p class="dsh-kpi-sub" id="kpiEmployeesSub">&nbsp;</p>
+          </div>
+        </a>
+        <a class="dsh-kpi" href="admin-complaints.html">
+          <span class="dsh-kpi-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg></span>
+          <div>
+            <p class="dsh-kpi-label">Reports</p>
+            <p class="dsh-kpi-value" id="kpiReports">–</p>
+            <p class="dsh-kpi-sub" id="kpiReportsSub">&nbsp;</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- charts row -->
+      <div class="dsh-grid dsh-grid--charts">
+
+        <article class="dsh-card">
+          <header class="dsh-card-head">
+            <div>
+              <h2>Games by risk level</h2>
+              <p class="mini">How safe the game library is right now</p>
+            </div>
+            <a class="dsh-link" href="admin-games.html">Manage games →</a>
+          </header>
+          <div class="dsh-risk">
+            <div class="dsh-donut" id="riskDonut">
+              <div class="dsh-donut-center">
+                <strong id="riskTotal">–</strong>
+                <span>games</span>
+              </div>
+            </div>
+            <ul class="dsh-legend" id="riskLegend"></ul>
+          </div>
+        </article>
+
+        <article class="dsh-card">
+          <header class="dsh-card-head">
+            <div>
+              <h2>Reports overview</h2>
+              <p class="mini">Status and most reported behaviors</p>
+            </div>
+            <a class="dsh-link" href="admin-complaints.html">View reports →</a>
+          </header>
+          <div class="dsh-status-bar" id="statusBar"></div>
+          <ul class="dsh-status-legend" id="statusLegend"></ul>
+          <div class="dsh-bars" id="behaviorBars"></div>
+        </article>
+
+      </div>
+
+      <!-- lists row -->
+      <div class="dsh-grid dsh-grid--lists">
+
+        <article class="dsh-card">
+          <header class="dsh-card-head">
+            <div>
+              <h2>Needs attention</h2>
+              <p class="mini">Games with the most user reports</p>
+            </div>
+          </header>
+          <ul class="dsh-list" id="topGames">
+            <li class="dsh-empty">Loading…</li>
+          </ul>
+        </article>
+
+        <article class="dsh-card">
+          <header class="dsh-card-head">
+            <div>
+              <h2>Latest suggestions <span class="dsh-badge" id="newSuggestions" hidden></span></h2>
+              <p class="mini">Sent by users through the Dir'a Assistant</p>
+            </div>
+            <a class="dsh-link" href="admin-suggestions.html">View all →</a>
+          </header>
+          <ul class="dsh-list" id="latestSuggestions">
+            <li class="dsh-empty">Loading…</li>
+          </ul>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+      <h3 class="footer-logo logo-switch">
+
+        <img
+          src="images/black-logo.png"
+          class="logo-light"
+          alt="DIR'A Logo"
+        >
+
+        <img
+          src="images/white-logo.png"
+          class="logo-dark"
+          alt="DIR'A Logo"
+        >
+
+      </h3>
+
+      <p class="mini">
+        DIR'A Administration
+      </p>
+
+    </footer>
+
+  </main>
+
+
+  <script src="js/common.js?v=18"></script>
+
+  <script src="js/admin-dashboard.js?v=31"></script>
+
+</body>
+
+</html>

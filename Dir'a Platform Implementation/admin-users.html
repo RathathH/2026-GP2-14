@@ -1,0 +1,411 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <script>try{if(localStorage.getItem('diraThemeChoice')!=='light')document.documentElement.classList.add('dark-pre')}catch(e){}</script>
+  <style>html.dark-pre{background:#0d0d0c;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Users Management | DIR'A Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=70">
+  <style>html.admin-checking body{visibility:hidden}</style>
+  <script src="js/admin-guard.js"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <link rel="stylesheet" href="rtl.css?v=1">
+</head>
+
+<body class="fullPage">
+
+    <script>if(document.documentElement.classList.contains('dark-pre'))document.body.classList.add('dark-mode')</script>
+<main class="page">
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <nav class="nav">
+
+      <a
+        href="admin-dashboard.html"
+        class="logo logo-switch"
+      >
+
+        <img
+          src="images/black-logo.png"
+          class="logo-light"
+          alt="DIR'A Logo"
+        >
+
+        <img
+          src="images/white-logo.png"
+          class="logo-dark"
+          alt="DIR'A Logo"
+        >
+
+      </a>
+
+
+      <div class="links">
+
+        <a href="admin-dashboard.html">
+          Dashboard
+        </a>
+
+        <a href="admin-games.html">
+          Games
+        </a>
+
+        <a
+          class="active"
+          href="admin-users.html"
+        >
+          Users
+        </a>
+
+        <a href="admin-complaints.html">
+          Reports
+        </a>
+
+        <a
+          class="btn"
+          href="main-home.html"
+        >
+          Log Out
+        </a>
+
+        <button
+          onclick="toggleTheme()"
+          class="icon"
+          type="button"
+        >
+          🌙
+        </button>
+
+        <a class="icon profileIcon" href="profile.html" aria-label="My profile">👤</a>
+
+      </div>
+
+    </nav>
+
+
+    <!-- =========================================
+         USERS MANAGEMENT
+    ========================================== -->
+    <section class="section adminDash agPage auPage">
+
+      <div class="dsh-head">
+        <div>
+          <p class="dsh-eyebrow">ADMIN / USERS</p>
+          <h1>Users Management</h1>
+          <p class="mini">Manage individual users, government employees and administrators.</p>
+        </div>
+      </div>
+
+      <!-- role tabs + add admin -->
+      <div class="ag-tabs-row">
+        <div class="ag-tabs" role="tablist">
+          <button class="ag-tab admin-user-tab is-active" type="button" data-role="individual">👤 Individuals <span id="cntIndividual">0</span></button>
+          <button class="ag-tab admin-user-tab" type="button" data-role="employee">🏢 Government Employees <span id="cntEmployee">0</span></button>
+          <button class="ag-tab admin-user-tab" type="button" data-role="admin">🛡️ Admins <span id="cntAdmin">0</span></button>
+        </div>
+        <button id="addAdminBtn" class="btn ag-add" type="button" hidden>+ Add Admin</button>
+      </div>
+
+      <!-- pending approvals notice (employees) -->
+      <div class="au-notice" id="pendingNotice" hidden>
+        <span class="au-notice-icon">⏳</span>
+        <div>
+          <strong id="pendingNoticeText">Accounts are waiting for your approval</strong>
+          <p class="mini">Government employees can't log in until you activate their account.</p>
+        </div>
+        <button class="ag-view" type="button" id="showPendingBtn">Review now →</button>
+      </div>
+
+      <article class="dsh-card ag-card">
+
+        <div class="ag-toolbar">
+          <div class="ag-search">
+            <input type="text" id="adminUserSearch" placeholder="Search by name or email..." autocomplete="off">
+          </div>
+          <div class="au-status" id="statusChips" role="group" aria-label="Filter by status">
+            <button type="button" class="is-active" data-status="all">All <span id="stAll">0</span></button>
+            <button type="button" data-status="active"><i style="--c:#22c55e"></i>Active <span id="stActive">0</span></button>
+            <button type="button" data-status="pending"><i style="--c:#f59e0b"></i>Pending <span id="stPending">0</span></button>
+            <button type="button" data-status="disabled"><i style="--c:#ef4444"></i>Disabled <span id="stDisabled">0</span></button>
+            <button type="button" data-status="spam" id="spamChip" hidden><i style="--c:#64748b"></i>Sent spam <span id="stSpam">0</span></button>
+          </div>
+        </div>
+
+        <div class="ag-table-wrap">
+          <table class="ag-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Status</th>
+                <th>Joined</th>
+                <th class="ag-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTable">
+              <tr><td colspan="4" class="dsh-empty">Loading users…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ag-pager">
+          <span class="mini" id="auShowing"></span>
+          <div class="ag-pages" id="auPages"></div>
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+      <h3 class="footer-logo logo-switch">
+
+        <img
+          src="images/black-logo.png"
+          class="logo-light"
+          alt="DIR'A Logo"
+        >
+
+        <img
+          src="images/white-logo.png"
+          class="logo-dark"
+          alt="DIR'A Logo"
+        >
+
+      </h3>
+
+      <p class="mini">
+        DIR'A Administration
+      </p>
+
+    </footer>
+
+  </main>
+
+<!-- =========================================
+     ACCOUNT STATUS CONFIRMATION
+========================================== -->
+
+<div
+  id="accountStatusModal"
+  class="confirmModal"
+>
+
+  <div class="confirmBox admin-account-confirm">
+
+    <h2 id="accountStatusTitle">
+      Update Account?
+    </h2>
+
+
+    <p class="mini">
+
+      Are you sure you want to
+      <strong id="accountStatusAction"></strong>
+
+      <strong id="accountStatusUserName"></strong>?
+
+    </p>
+
+
+    <p
+      class="mini"
+      id="accountStatusDescription"
+    ></p>
+
+  <div
+  id="disableAccountFields"
+  class="disable-account-fields"
+  hidden
+>
+
+  <div class="field">
+    <label for="disableReason">
+      Reason
+    </label>
+
+    <select id="disableReason">
+      <option value="">
+        Select a reason
+      </option>
+
+      <option value="report_misuse">
+        Misuse of reporting feature
+      </option>
+
+      <option value="comment_misuse">
+        Spam or misuse of comment feature
+      </option>
+
+      <option value="invalid_institutional_account">
+        Invalid or no longer active institutional account
+      </option>
+
+      <option value="other">
+        Other
+      </option>
+    </select>
+  </div>
+
+
+  <div
+    class="field"
+    id="otherDisableReasonField"
+    hidden
+  >
+    <label for="otherDisableReason">
+      Please specify the reason
+    </label>
+
+    <textarea
+      id="otherDisableReason"
+      maxlength="255"
+      placeholder="Enter the reason..."
+    ></textarea>
+  </div>
+
+
+  <div class="field">
+    <label for="disableDuration">
+      Suspension duration
+    </label>
+
+    <select id="disableDuration">
+      <option value="">
+        Select duration
+      </option>
+
+      <option value="1">
+        1 day
+      </option>
+
+      <option value="3">
+        3 days
+      </option>
+
+      <option value="7">
+        7 days
+      </option>
+
+      <option value="14">
+        14 days
+      </option>
+
+      <option value="30">
+        30 days
+      </option>
+
+      <option value="indefinite">
+  Until manually re-enabled
+</option>
+    </select>
+  </div>
+
+  <p
+    id="disableAccountMessage"
+    class="mini"
+  ></p>
+
+</div>
+
+
+    <div class="confirmActions">
+
+      <button
+        id="cancelAccountStatus"
+        class="admin-action-btn"
+        type="button"
+      >
+        Cancel
+      </button>
+
+
+      <button
+        id="confirmAccountStatus"
+        class="btn"
+        type="button"
+      >
+        Confirm
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div
+  id="addAdminModal"
+  class="confirmModal"
+>
+  <div class="confirmBox admin-account-confirm">
+
+    <h2>
+      Add New Admin
+    </h2>
+
+    <p class="mini">
+      We'll email them a link to set their name and password. The link expires in 3 days.
+    </p>
+
+    <div class="field">
+      <label for="newAdminEmail">
+        Admin Email
+      </label>
+
+      <input
+        id="newAdminEmail"
+        type="email"
+        placeholder="Enter admin email"
+        autocomplete="off"
+      >
+    </div>
+
+    <p
+      id="addAdminMessage"
+      class="mini"
+    ></p>
+
+    <div class="confirmActions">
+
+      <button
+        id="cancelAddAdmin"
+        class="admin-action-btn"
+        type="button"
+      >
+        Cancel
+      </button>
+
+      <button
+        id="sendAdminInvite"
+        class="btn"
+        type="button"
+      >
+        Send Invitation
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+  <script src="js/common.js?v=18"></script>
+  <script src="js/admin-users.js?v=31"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <script>try{if(localStorage.getItem('diraThemeChoice')!=='light')document.documentElement.classList.add('dark-pre')}catch(e){}</script>
+  <style>html.dark-pre{background:#0d0d0c;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Complaints Management | DIR'A Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=70">
+  <style>html.admin-checking body{visibility:hidden}</style>
+  <script src="js/admin-guard.js"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <link rel="stylesheet" href="rtl.css?v=1">
+</head>
+
+
+<body class="fullPage">
+
+    <script>if(document.documentElement.classList.contains('dark-pre'))document.body.classList.add('dark-mode')</script>
+<main class="page">
+
+
+    <!-- =========================
+         NAV
+    ========================== -->
+
+    <nav class="nav">
+
+      <a href="admin-dashboard.html" class="logo logo-switch">
+
+        <img
+          src="images/black-logo.png"
+          class="logo-light"
+          alt="DIR'A Logo"
+        >
+
+        <img
+          src="images/white-logo.png"
+          class="logo-dark"
+          alt="DIR'A Logo"
+        >
+
+      </a>
+
+
+      <div class="links">
+
+        <a href="admin-dashboard.html">
+          Dashboard
+        </a>
+
+        <a href="admin-games.html">
+          Games
+        </a>
+
+        <a href="admin-users.html">
+          Users
+        </a>
+
+        <a
+          href="admin-complaints.html"
+          class="active"
+        >
+          Complaints
+        </a>
+
+        <a
+          class="btn"
+          href="main-home.html"
+        >
+          Log Out
+        </a>
+
+        <button
+          onclick="toggleTheme()"
+          class="icon"
+          type="button"
+        >
+          🌙
+        </button>
+
+        <a class="icon profileIcon" href="profile.html" aria-label="My profile">👤</a>
+
+      </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         COMPLAINTS MANAGEMENT
+    ========================== -->
+    <section class="section adminDash agPage acPage">
+
+      <div class="dsh-head">
+        <div>
+          <p class="dsh-eyebrow">ADMIN / COMPLAINTS</p>
+          <h1>Complaints Management</h1>
+          <p class="mini">Review reports submitted by users and follow their review status.</p>
+        </div>
+      </div>
+
+      <!-- status tabs -->
+      <div class="ag-tabs-row">
+        <div class="ag-tabs" id="acTabs" role="tablist">
+          <button class="ag-tab is-active" data-status="all" type="button">All <span id="cntAll">0</span></button>
+          <button class="ag-tab" data-status="Pending" type="button"><i style="--c:#f59e0b"></i>Pending <span id="cntPending">0</span></button>
+          <button class="ag-tab" data-status="Reviewing" type="button"><i style="--c:#3b82f6"></i>Reviewing <span id="cntReviewing">0</span></button>
+          <button class="ag-tab" data-status="Resolved" type="button"><i style="--c:#22c55e"></i>Resolved <span id="cntResolved">0</span></button>
+          <button class="ag-tab ag-tab--spam" data-status="spam" type="button"><i style="--c:#64748b"></i>Spam <span id="cntSpam">0</span></button>
+        </div>
+      </div>
+
+      <article class="dsh-card ag-card">
+
+        <div class="ag-toolbar">
+          <div class="ag-search">
+            <input type="text" id="complaintSearch" placeholder="Search by title, game or user..." autocomplete="off">
+          </div>
+          <div class="au-status" id="severityChips" role="group" aria-label="Filter by severity">
+            <button type="button" class="is-active" data-severity="all">All severities</button>
+            <button type="button" data-severity="high"><i style="--c:#ef4444"></i>High</button>
+            <button type="button" data-severity="medium"><i style="--c:#f59e0b"></i>Medium</button>
+            <button type="button" data-severity="low"><i style="--c:#22c55e"></i>Low</button>
+          </div>
+        </div>
+
+        <div class="ag-table-wrap">
+          <table class="ag-table">
+            <thead>
+              <tr>
+                <th>Complaint</th>
+                <th>Game</th>
+                <th>Behaviors</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th class="ag-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="complaintsTable">
+              <tr><td colspan="6" class="dsh-empty">Loading complaints…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ag-pager">
+          <span class="mini" id="acShowing"></span>
+          <div class="ag-pages" id="acPages"></div>
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- =========================
+         DETAILS PANEL
+    ========================== -->
+    <div id="complaintModal" class="ac-modal" aria-hidden="true">
+      <div class="ac-panel" role="dialog" aria-labelledby="modalComplaintTitle">
+
+        <header class="ac-panel-head">
+          <div>
+            <p class="dsh-eyebrow">COMPLAINT #<span id="modalId"></span></p>
+            <h2 id="modalComplaintTitle">Complaint</h2>
+            <p class="mini" id="modalDate"></p>
+          </div>
+          <button id="closeComplaintModal" class="ac-close" type="button" aria-label="Close">×</button>
+        </header>
+
+                <div class="ac-spam" id="spamBox" hidden>
+          <div class="ac-spam-head">
+            <strong>Marked as spam</strong>
+            <span id="spamScore"></span>
+          </div>
+          <ul id="spamReasons"></ul>
+        </div>
+
+        <div class="ac-game" id="modalGameBox"></div>
+
+        <div class="ac-block">
+          <p class="ac-label">Status</p>
+          <div id="modalStatus"></div>
+          <p class="mini ac-status-note">Status is updated by the government employee reviewing the report.</p>
+        </div>
+
+        <div class="ac-grid">
+          <div class="ac-block">
+            <p class="ac-label">Severity</p>
+            <div id="modalSeverity"></div>
+          </div>
+          <div class="ac-block">
+            <p class="ac-label">Observed in</p>
+            <div class="ac-tags" id="modalLocation"></div>
+          </div>
+        </div>
+
+        <div class="ac-block">
+          <p class="ac-label">Reported behaviors</p>
+          <div class="ac-tags" id="modalBehavior"></div>
+        </div>
+
+        <div class="ac-block" id="otherBehaviorBox" hidden>
+          <p class="ac-label">Other details</p>
+          <p class="ac-other" id="modalOther"></p>
+        </div>
+
+        <div class="ac-block">
+          <p class="ac-label">Reported by</p>
+          <div class="ac-reporter">
+            <span class="au-avatar" id="modalAvatar"></span>
+            <div>
+              <strong id="modalUser"></strong>
+              <span id="modalEmail"></span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="ac-panel-foot">
+          <div class="ac-delete" id="deleteArea">
+            <button type="button" class="au-btn au-btn--danger" id="deleteComplaintBtn">Delete complaint</button>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+      <h3 class="footer-logo logo-switch">
+
+        <img
+          src="images/black-logo.png"
+          class="logo-light"
+          alt="DIR'A Logo"
+        >
+
+        <img
+          src="images/white-logo.png"
+          class="logo-dark"
+          alt="DIR'A Logo"
+        >
+
+      </h3>
+
+      <p class="mini">
+        DIR'A Administration
+      </p>
+
+    </footer>
+
+
+  </main>
+
+
+  <script src="js/common.js?v=18"></script>
+  <script src="js/admin-complaints.js?v=31"></script>
+  <script src="js/complaints-split.js?v=2"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <script>try{if(localStorage.getItem('diraThemeChoice')!=='light')document.documentElement.classList.add('dark-pre')}catch(e){}</script>
+  <style>html.dark-pre{background:#0d0d0c;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=70">
+  <script src="js/i18n.js?v=1"></script>
+  <link rel="stylesheet" href="rtl.css?v=1">
+</head>
+
+<body class="fullPage">
+    <script>if(document.documentElement.classList.contains('dark-pre'))document.body.classList.add('dark-mode')</script>
+<main class="page">
+
+    <!-- Navbar -->
+    <nav class="nav">
+      <a href="main-home.html" class="logo logo-switch" id="profileLogoLink">
+  <img src="images/black-logo.png" class="logo-light">
+  <img src="images/white-logo.png" class="logo-dark">
+</a>
+      <div class="links" id="profileNavLinks">
+        <a href="home.html">Home</a>
+        <a href="games.html">Games</a>
+        <a href="my-reports.html">Complaints</a>
+        <a href="tracked-games.html">My List</a>
+        <a class="btn" href="main-home.html">Log Out</a>
+        <button onclick="toggleTheme()" class="icon">🌙</button>
+        <a class="icon profileIcon" href="profile.html">👤</a>
+      </div>
+    </nav>
+
+    <!-- Content -->
+    <section class="section">
+      <h1>Personal information</h1>
+
+      <div class="profileCard animate">
+
+        <!-- Avatar -->
+        <div class="avatarWrap">
+  <div class="avatar" id="profileAvatar">👤</div>
+  <button class="avatarEditBtn" type="button" id="openAvatarModal">✎</button>
+</div>
+
+        <h2 style="text-align:center">Profile Info</h2>
+        <p class="profileRole" id="profileRole" hidden></p>
+
+        <!-- Names -->
+        <div class="row">
+          <div class="field">
+            <label>First name</label>
+            <input id="firstName" name="first_name" type="text" placeholder="First Name">
+          </div>
+
+          <div class="field">
+            <label>Last name</label>
+            <input id="lastName" name="last_name" type="text" placeholder="Last Name">
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+          <label>Email</label>
+          <input id="email" name="email" type="email" placeholder="Email" readonly tabindex="-1" aria-readonly="true">
+        </div>
+
+
+        <!-- Joining date -->
+        <div class="field">
+          <label>Joining date</label>
+          <input id="joinDate" type="text" readonly tabindex="-1" aria-readonly="true">
+        </div>
+
+        <!-- Save button -->
+        <button class="btn" id="saveProfileBtn">Save Changes</button>
+
+        <!-- Message -->
+        <p id="profileMessage" class="mini"></p>
+
+        <!-- Danger zone (individual accounts only) -->
+        <div class="notifyPrefs" id="notifyPrefs" hidden>
+          <div>
+            <strong>Email me about my games</strong>
+            <p class="mini" id="notifyEmailNote">Get an email when a game in your list becomes high risk. Everything else shows up in the bell.</p>
+          </div>
+          <label class="notifySwitch">
+            <input type="checkbox" id="notifyEmail" aria-label="Email me when a game in my list becomes high risk">
+            <span></span>
+          </label>
+        </div>
+
+        <div class="dangerZone" id="dangerZone" hidden>
+          <div>
+            <strong>Delete account</strong>
+            <p class="mini">Permanently remove your personal information from DIR'A.</p>
+          </div>
+          <button class="dangerBtn" id="openDeleteAccount" type="button">Delete account</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <h3 class="footer-logo logo-switch">
+  <img src="images/black-logo.png" alt="Dir Logo" class="logo-light">
+  <img src="images/white-logo.png" alt="Dir Logo" class="logo-dark">
+</h3>
+      
+            <p class="mini">
+  <a href="about.html">About Us</a>
+</p>
+    </footer>
+
+  </main>
+
+  <div id="avatarModal" class="confirmModal">
+  <div class="confirmBox avatarBox">
+    <h2>Choose Avatar</h2>
+
+    <div class="avatarOptions">
+      <button class="avatarOption" data-avatar="default">👤</button>
+      <button class="avatarOption" data-avatar="cat">🐱</button>
+      <button class="avatarOption" data-avatar="lion">🦁</button>
+      <button class="avatarOption" data-avatar="rabbit">🐰</button>
+      <button class="avatarOption" data-avatar="owl">🦉</button>
+      <button class="avatarOption" data-avatar="duck">🦆</button>
+      <button class="avatarOption" data-avatar="turtle">🐢</button>
+      <button class="avatarOption" data-avatar="bear">🐻</button>
+    </div>
+
+    <div class="confirmActions">
+      <button class="btn" id="closeAvatarModal" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="deleteAccountModal" class="confirmModal">
+  <div class="confirmBox deleteAccountBox" role="dialog" aria-labelledby="deleteAccountTitle">
+    <h2 id="deleteAccountTitle">Delete your account?</h2>
+    <p class="mini">This can't be undone. Here is what happens:</p>
+    <ul class="deleteList">
+      <li><span class="delX">✕</span> Your name, email, password and avatar are deleted</li>
+      <li><span class="delX">✕</span> Your saved games list (My List) is deleted</li>
+      <li><span class="delKeep">•</span> Reports and comments you submitted stay on the platform without your name, because they are part of game safety reviews</li>
+    </ul>
+    <div class="field">
+      <label for="deletePassword">Enter your password to confirm</label>
+      <input id="deletePassword" type="password" autocomplete="current-password" placeholder="Your password">
+    </div>
+    <p class="mini deleteMsg" id="deleteAccountMsg"></p>
+    <div class="confirmActions">
+      <button class="ghostBtn" id="cancelDeleteAccount" type="button">Cancel</button>
+      <button class="dangerBtn dangerBtn--solid" id="confirmDeleteAccount" type="button">Delete my account</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+  <script src="js/common.js?v=18"></script>
+  <script src="js/profile.js?v=4"></script>
+
+</body>
+
+</html>

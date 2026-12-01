@@ -1,0 +1,152 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <script>try{if(localStorage.getItem('diraThemeChoice')!=='light')document.documentElement.classList.add('dark-pre')}catch(e){}</script>
+  <style>html.dark-pre{background:#0d0d0c;color-scheme:dark}</style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=70">
+  <link rel="stylesheet" href="guardian.css?v=7">
+  <script src="js/i18n.js?v=1"></script>
+  <link rel="stylesheet" href="rtl.css?v=1">
+</head>
+
+<body class="fullPage">
+    <script>if(document.documentElement.classList.contains('dark-pre'))document.body.classList.add('dark-mode')</script>
+<main class="page">
+
+    <nav class="nav">
+      <a href="main-home.html" class="logo logo-switch">
+  <img src="images/black-logo.png" class="logo-light">
+  <img src="images/white-logo.png" class="logo-dark">
+</a>
+      <div class="links">
+        <a href="home.html">Home</a>
+        <a class="active" href="games.html">Games</a>
+        <a href="my-reports.html">Complaints</a>
+        <a href="tracked-games.html">My List</a>
+        <a class="btn" href="main-home.html">Log Out</a>
+        <button onclick="toggleTheme()" class="icon">🌙</button>
+        <a class="icon profileIcon" href="profile.html">👤</a>
+      </div>
+    </nav>
+
+    <section class="section">
+     <div class="toolbar">
+
+  <div class="search">
+    <input id="gameSearch" placeholder="Search games...">
+  </div>
+
+  <div class="filterGroup">
+    <label for="riskFilter">Risk</label>
+
+    <select id="riskFilter">
+      <option value="all">All</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+    </select>
+  </div>
+
+  <div class="filterGroup">
+    <label for="sortFilter">Sort by</label>
+
+    <select id="sortFilter">
+      <option value="default">Default</option>
+      <option value="riskHigh">Highest Risk</option>
+      <option value="riskLow">Lowest Risk</option>
+      <option value="nameAZ">Name A-Z</option>
+      <option value="nameZA">Name Z-A</option>
+    </select>
+  </div>
+
+</div>
+
+<div class="gamesGrid" id="gamesGrid"></div>
+      
+    </section>
+
+    <footer class="footer">
+      <h3 class="footer-logo logo-switch">
+  <img src="images/black-logo.png" alt="Dir Logo" class="logo-light">
+  <img src="images/white-logo.png" alt="Dir Logo" class="logo-dark">
+</h3>
+      
+            <p class="mini">
+  <a href="about.html">About Us</a>
+</p>
+    </footer>
+
+  </main>
+
+  <div id="dirGuardian" class="dir-guardian" aria-hidden="true">
+
+  <div class="guardian-symbol" id="guardianSymbol"></div>
+
+  <div class="guardian-body-wrap">
+
+    <div class="guardian-shadow"></div>
+
+    <div class="guardian-neck"></div>
+
+    <div class="guardian-head-wrap">
+      <div class="guardian-head">
+
+        <div class="guardian-ear guardian-ear-left"></div>
+        <div class="guardian-ear guardian-ear-right"></div>
+
+        <div class="guardian-face">
+          <span class="guardian-eye guardian-eye-left"></span>
+          <span class="guardian-eye guardian-eye-right"></span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="guardian-body"></div>
+
+    <div class="guardian-arm guardian-arm-left"></div>
+    <div class="guardian-arm guardian-arm-right"></div>
+
+  </div>
+
+</div>
+
+<div id="compareTray" class="compareTray">
+  <div id="compareTrayGames" class="compareTrayGames"></div>
+
+  <div class="compareTrayRight">
+    <span id="selectedCount">0 / 6 selected</span>
+
+    <button id="clearCompareBtn" class="clearCompareBtn" type="button">
+      Clear all
+    </button>
+
+    <button
+      id="startComparisonBtn"
+      class="btn startComparisonBtn"
+      type="button"
+      disabled
+    >
+      Compare Games
+    </button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+  <script src="js/common.js?v=18"></script>
+  <script src="js/guardian.js?v=2"></script>
+  <script src="js/guardian-chat.js?v=7"></script>
+  <script src="js/games.js?v=31"></script>
+
+  
+</body>
+
+</html>

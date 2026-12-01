@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>try{if(localStorage.getItem('diraThemeChoice')!=='light')document.documentElement.classList.add('dark-pre')}catch(e){}</script>
+  <style>html.dark-pre{background:#0d0d0c;color-scheme:dark}</style>
+  <title>Redirecting… | DIR'A</title>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var id = p.get("game_id") || p.get("id");
+      location.replace("employee-complaints.html" + (id ? "?game_id=" + encodeURIComponent(id) : ""));
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=employee-complaints.html">
+</head>
+<body>
+    <script>if(document.documentElement.classList.contains('dark-pre'))document.body.classList.add('dark-mode')</script>
+<p>This page moved to <a href="employee-complaints.html">Complaints</a>.</p>
+</body>
+</html>
