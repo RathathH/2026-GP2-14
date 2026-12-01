@@ -1,0 +1,4 @@
+# YouTube Data API v3 Key
+# Get your API key from Google Cloud Console (APIs & Services -> Credentials -> Create API Key)
+# Enable "YouTube Data API v3" in Library
+YOUTUBE_API_KEY=your_api_key_here
