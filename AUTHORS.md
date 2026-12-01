@@ -1,6 +1,6 @@
 # Authors
 
-- Hatoon
-- Malak
-- Nora
-- Rathath Bin Rakan
+- Hatoon Jomaan Alghamdi
+- Malak Talal Basloom
+- Nora Saleh ALkhudair
+- Rathath Hassan Bin Rakan
